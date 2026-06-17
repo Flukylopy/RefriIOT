@@ -1,0 +1,40 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #f0f2f5;
+  color: #1a1a1a;
+}
+
+h1 { margin-bottom: 1.25rem; color: #1a237e; font-size: 1.6rem; }
+h2 { margin: 1.5rem 0 0.75rem; color: #283593; font-size: 1.15rem; }
+
+/* Tabla compartida */
+.table-wrap {
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.07);
+}
+
+table { width: 100%; border-collapse: collapse; }
+
+th {
+  background: #1a237e;
+  color: white;
+  padding: 0.7rem 1rem;
+  text-align: left;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+td {
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 0.88rem;
+}
+
+tr:last-child td { border-bottom: none; }
+tr.row-alert { background: #fff8f8; }
+
+.text-danger { color: #e53935; font-weight: 600; }

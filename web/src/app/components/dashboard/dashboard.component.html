@@ -1,0 +1,56 @@
+<div class="page-header">
+  <h1>Dashboard</h1>
+  <span class="update-ts" *ngIf="ultimaActualizacion">
+    Última actualización: {{ ultimaActualizacion | date:'HH:mm:ss' }}
+  </span>
+</div>
+
+<div class="loading sin-conexion" *ngIf="sinConexion">
+  Backend sin conexión — verifica que el servidor esté corriendo en el puerto 3000
+</div>
+<div class="loading" *ngIf="!data && !sinConexion">Esperando datos del sensor...</div>
+
+<div class="grid" *ngIf="data">
+
+  <!-- Temperatura -->
+  <div class="card" [ngClass]="tempClass">
+    <div class="card-icon">🌡️</div>
+    <div class="card-label">Temperatura</div>
+    <div class="card-value">{{ data.temperatura | number:'1.1-1' }} °C</div>
+    <div class="badges">
+      <span class="badge" [class.badge-on]="data.ventilador_on">
+        💨 Ventilador {{ data.ventilador_on ? 'ON' : 'OFF' }}
+      </span>
+    </div>
+    <div class="card-alert" *ngIf="data.temperatura > 40">⚠ Temperatura alta</div>
+  </div>
+
+  <!-- Humedad -->
+  <div class="card card-ok">
+    <div class="card-icon">💧</div>
+    <div class="card-label">Humedad</div>
+    <div class="card-value">{{ data.humedad | number:'1.1-1' }} %</div>
+    <div class="card-sub">Humedad relativa interior</div>
+  </div>
+
+  <!-- Calidad del aire -->
+  <div class="card" [ngClass]="gasClass">
+    <div class="card-icon">🌬️</div>
+    <div class="card-label">Calidad del Aire (MQ-135)</div>
+    <div class="card-value">{{ data.gas }}</div>
+    <div class="badges">
+      <span class="badge" [class.badge-on]="data.led_on">🔴 LED {{ data.led_on ? 'ON' : 'OFF' }}</span>
+      <span class="badge" [class.badge-on]="data.buzzer_on">🔔 Buzzer {{ data.buzzer_on ? 'ON' : 'OFF' }}</span>
+    </div>
+    <div class="card-alert" *ngIf="data.gas > 2000">⚠ Gas elevado detectado</div>
+  </div>
+
+  <!-- Puerta -->
+  <div class="card" [ngClass]="puertaClass">
+    <div class="card-icon">🚪</div>
+    <div class="card-label">Puerta</div>
+    <div class="card-value">{{ data.puerta_abierta ? 'ABIERTA' : 'Cerrada' }}</div>
+    <div class="card-alert" *ngIf="data.puerta_abierta">⚠ Puerta abierta</div>
+  </div>
+
+</div>

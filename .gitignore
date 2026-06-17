@@ -1,0 +1,23 @@
+# Dependencias
+node_modules/
+.expo/
+
+# Variables de entorno — NUNCA subir al repo
+.env
+.env.local
+
+# Build outputs
+dist/
+build/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Arduino compilados
+*.bin
+*.elf

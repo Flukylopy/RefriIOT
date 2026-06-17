@@ -1,0 +1,14 @@
+<h1>Historial de Alertas</h1>
+
+<div class="empty" *ngIf="alertas.length === 0">Sin alertas registradas aún.</div>
+
+<div class="list">
+  <div class="alert-row" *ngFor="let a of alertas" [ngClass]="cfg(a.tipo).cls">
+    <span class="ai">{{ cfg(a.tipo).icon }}</span>
+    <div class="ab">
+      <div class="at">{{ a.tipo }}</div>
+      <div class="am">{{ a.mensaje }}</div>
+    </div>
+    <div class="ad">{{ a.created_at | date:'dd/MM HH:mm:ss' }}</div>
+  </div>
+</div>

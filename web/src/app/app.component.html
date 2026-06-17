@@ -1,0 +1,12 @@
+<nav *ngIf="auth.loggedIn">
+  <div class="nav-brand">Refrigerador IoT</div>
+  <div class="nav-links">
+    <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+    <a routerLink="/historial" routerLinkActive="active">Historial</a>
+    <a routerLink="/alertas"   routerLinkActive="active">Alertas</a>
+    <button class="logout-btn" (click)="auth.logout()">Cerrar sesión</button>
+  </div>
+</nav>
+<main>
+  <router-outlet></router-outlet>
+</main>
